@@ -1,0 +1,16 @@
+name: Build Windows Runtime
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --locked --profile dogfood --workspace --bins
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webcodex-win-runtime
+          path: |
+            target/dogfood/webcodex.exe
+            target/dogfood/webcodex-server.exe
+            target/dogfood/webcodex-runner.exe
