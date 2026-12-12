@@ -91,7 +91,9 @@ pub(crate) async fn oauth_register(
     let auth_method = input
         .token_endpoint_auth_method
         .unwrap_or(DynamicClientAuth::Basic);
-    let ceiling = webcodex_core::authority::profiles::LOCAL_USER.join(" ");
+    let mut scopes = webcodex_core::authority::profiles::LOCAL_USER.to_vec();
+    scopes.extend_from_slice(webcodex_core::authority::profiles::OPTIONAL_BROWSER);
+    let ceiling = scopes.join(" ");
     let scopes = normalize_oauth_scopes(input.scope.as_deref(), &ceiling)
         .map_err(|_| invalid_metadata("unsupported scope"))?;
     let allowed_scopes = scopes
